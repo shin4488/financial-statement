@@ -28,6 +28,7 @@ cp config/application.yml.sample config/application.yml
 |---|---|
 | `EDINET_API_KEY` | [アカウント登録ページ](https://api.edinet-fsa.go.jp/api/auth/index.aspx?mode=1)で無料発行 |
 | `SENTRY_DSN` | 任意（エラー監視を使う場合のみ。未設定なら通知は無効） |
+| `EXTENSION_GA_MEASUREMENT_ID` / `EXTENSION_GA_API_SECRET` | 任意（Chrome拡張の計測を中継する場合のみ）。設定する値は[計測ガイド](../../docs/analytics/README.md#拡張機能の設定と計測の確認)を参照 |
 | `POSTGRES_*` / `REDIS_*` | docker利用時はsampleのデフォルト値のままでよい |
 | `SERVER_HOST_NAME` / `SECRET_KEY_BASE` | 本番のみ（開発では未設定でよい。用途と生成方法はsampleのコメント参照） |
 
