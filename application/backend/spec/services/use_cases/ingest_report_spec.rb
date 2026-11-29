@@ -540,8 +540,28 @@ RSpec.describe UseCases::IngestReport do
       end
     end
 
+    describe "単体を表示している有報（連結に貸借対照表だけがある）への、財務factを含まない訂正書類" do
+      it "連結・単体とも既存の科目を残し、単体を主のままにする。書類は一覧に残る" do
+        ingest("S0000001", synthetic_xbrl_xml(
+          dei: { has_consolidated: "true" },
+          facts: { [ "jppfs_cor:Assets", "CurrentYearInstant" ] => 200,
+                   [ "jppfs_cor:Assets", "CurrentYearInstant_NonConsolidatedMember" ] => 100,
+                   [ "jppfs_cor:NetSales", "CurrentYearDuration_NonConsolidatedMember" ] => 300 }))
+        statements = -> { Disclosure::FinancialStatement.order(:id).map(&:attributes) }
+        before_correction = statements.call
+        listed = -> { FinancialStatementSchema.execute("{ financialReports(limit: 10, offset: 0) { companyName } }").to_h }
+        expect(Disclosure::FinancialStatement.where(is_primary: true).pluck(:consolidation_type)).to eq [ "non_consolidated" ]
+
+        ingest("S0000009", synthetic_xbrl_xml(dei: { has_consolidated: "true" }))
+
+        expect(statements.call).to eq before_correction
+        expect(Disclosure::Report.sole.edinet_document_id).to eq "S0000009"
+        expect(listed.call).to eq("data" => { "financialReports" => [ { "companyName" => "テスト株式会社" } ] })
+      end
+    end
+
     describe "連結廃止を示す訂正書類（財務factを含まない）" do
-      it "連結の行を消し、単体は既存の行を残して警告する。主の財務諸表がなくなった書類は一覧から外れる" do
+      it "連結の行を消し、単体は既存の科目と形式を残して警告する。残した単体を主にし、書類は一覧に残る" do
         ingest("S0000001", synthetic_xbrl_xml(
           dei: { has_consolidated: "true" },
           facts: { [ "jppfs_cor:Assets", "CurrentYearInstant" ] => 200,
@@ -557,10 +577,11 @@ RSpec.describe UseCases::IngestReport do
 
         expect(notices).to eq [ [ [ "skip empty extraction for existing statement: S0000009 (non_consolidated)" ],
                                   { level: :warning, fingerprint: [ "skip empty extraction for existing statement" ] } ] ]
-        expect(Disclosure::FinancialStatement.sole.attributes).to eq non_consolidated_attributes
+        expect(Disclosure::FinancialStatement.sole.attributes.except("updated_at"))
+          .to eq non_consolidated_attributes.except("updated_at").merge("is_primary" => true)
         expect(Disclosure::FinancialStatementItem.pluck(:item_code, :amount)).to eq [ [ "bs.assets", 100 ] ]
         expect(Disclosure::Report.sole).to have_attributes(edinet_document_id: "S0000009", has_consolidated_statement: false)
-        expect(listed.call).to eq("data" => { "financialReports" => [] })
+        expect(listed.call).to eq("data" => { "financialReports" => [ { "companyName" => "テスト株式会社" } ] })
       end
     end
   end
