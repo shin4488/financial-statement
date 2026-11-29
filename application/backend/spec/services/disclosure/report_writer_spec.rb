@@ -101,6 +101,108 @@ RSpec.describe Disclosure::ReportWriter do
       end
     end
 
+    describe "当期の科目がない区分を含む再取込での主の区分" do
+      # 財務諸表ごとの、主かどうかと科目
+      def saved_statements
+        Disclosure::FinancialStatement.order(:consolidation_type).map do |financial_statement|
+          [ financial_statement.consolidation_type, financial_statement.is_primary, financial_statement.presentation_format,
+            financial_statement.items.order(:item_code).pluck(:item_code, :amount) ]
+        end
+      end
+
+      context "単体が主の有報（連結に貸借対照表だけがあり、単体に当期の損益・CFがある）" do
+        before do
+          save("S0000001", dei, "45020",
+               [ statement(:consolidated, { "bs.assets" => 200 }),
+                 statement(:non_consolidated, { "bs.assets" => 100, "pl.profit" => 10, "cf.operating" => 20 }) ])
+          events.clear
+        end
+
+        it "両区分とも当期の科目がない書類が届いても、単体を主のまま残し、どちらの行も書き換えない" do
+          kept = Disclosure::FinancialStatement.order(:id).map(&:attributes)
+
+          save("S0000009", dei, "45020",
+               [ statement(:consolidated, {}, presentation_format: "unsupported"),
+                 statement(:non_consolidated, { "bs.assets_begin" => 90 }, presentation_format: "unsupported") ])
+
+          aggregate_failures do
+            expect(events.map { |event| event.first(4) }).to eq [ [ :skipped, :consolidated, "consolidated", false ],
+                                                                   [ :skipped, :non_consolidated, "non_consolidated", true ] ]
+            expect(Disclosure::FinancialStatement.order(:id).map(&:attributes)).to eq kept
+            expect(saved_statements).to eq [
+              [ "consolidated", false, "jgaap_general", [ [ "bs.assets", 200 ] ] ],
+              [ "non_consolidated", true, "jgaap_general", [ [ "bs.assets", 100 ], [ "cf.operating", 20 ], [ "pl.profit", 10 ] ] ]
+            ]
+          end
+        end
+
+        it "連結だけ当期の科目がない書類が届いたら、残す連結の科目（貸借対照表だけ）で判定し、単体を主のまま保存する" do
+          save("S0000009", dei, "45020",
+               [ statement(:consolidated, {}, presentation_format: "unsupported"),
+                 statement(:non_consolidated, { "bs.assets" => 110, "pl.profit" => 15 }) ])
+
+          aggregate_failures do
+            expect(events.map { |event| event.first(4) }).to eq [ [ :skipped, :consolidated, "consolidated", false ],
+                                                                   [ :saved, :non_consolidated, "non_consolidated", true ] ]
+            expect(saved_statements).to eq [
+              [ "consolidated", false, "jgaap_general", [ [ "bs.assets", 200 ] ] ],
+              [ "non_consolidated", true, "jgaap_general", [ [ "bs.assets", 110 ], [ "pl.profit", 15 ] ] ]
+            ]
+          end
+        end
+      end
+
+      context "連結が主の有報（連結・単体とも当期の損益がある）" do
+        before do
+          save("S0000001", dei, "45020",
+               [ statement(:consolidated, { "bs.assets" => 200, "pl.profit" => 20 }),
+                 statement(:non_consolidated, { "bs.assets" => 100, "pl.profit" => 10 }) ])
+          events.clear
+        end
+
+        it "両区分とも当期の科目がない書類が届いても、連結を主のまま残し、どちらの行も書き換えない" do
+          kept = Disclosure::FinancialStatement.order(:id).map(&:attributes)
+
+          save("S0000009", dei, "45020",
+               [ statement(:consolidated, {}, presentation_format: "unsupported"),
+                 statement(:non_consolidated, {}, presentation_format: "unsupported") ])
+
+          aggregate_failures do
+            expect(events.map { |event| event.first(4) }).to eq [ [ :skipped, :consolidated, "consolidated", true ],
+                                                                   [ :skipped, :non_consolidated, "non_consolidated", false ] ]
+            expect(Disclosure::FinancialStatement.order(:id).map(&:attributes)).to eq kept
+          end
+        end
+
+        it "連結が貸借対照表だけになり、単体に当期の科目がない書類が届いたら、残す単体の科目で判定して単体を主にし、単体の科目と形式は書き換えない" do
+          save("S0000009", dei, "45020",
+               [ statement(:consolidated, { "bs.assets" => 300 }),
+                 statement(:non_consolidated, {}, presentation_format: "unsupported") ])
+
+          aggregate_failures do
+            expect(events.map { |event| event.first(4) }).to eq [ [ :saved, :consolidated, "consolidated", false ],
+                                                                   [ :skipped, :non_consolidated, "non_consolidated", true ] ]
+            expect(saved_statements).to eq [
+              [ "consolidated", false, "jgaap_general", [ [ "bs.assets", 300 ] ] ],
+              [ "non_consolidated", true, "jgaap_general", [ [ "bs.assets", 100 ], [ "pl.profit", 10 ] ] ]
+            ]
+          end
+        end
+
+        it "連結を作成しないことを示し、単体に当期の科目がない書類が届いたら、連結を消し、残す単体を主にする" do
+          save("S0000009", dei(has_consolidated: false), "45020",
+               [ statement(:non_consolidated, {}, presentation_format: "unsupported") ])
+
+          aggregate_failures do
+            expect(events.map { |event| event.first(4) }).to eq [ [ :skipped, :non_consolidated, "non_consolidated", true ] ]
+            expect(saved_statements).to eq [
+              [ "non_consolidated", true, "jgaap_general", [ [ "bs.assets", 100 ], [ "pl.profit", 10 ] ] ]
+            ]
+          end
+        end
+      end
+    end
+
     it "既存の行がない区分は、当期の科目がなくても空のまま :saved で作る" do
       save("S0000001", dei(has_consolidated: false), "45020", [ statement(:non_consolidated, {}, presentation_format: "unsupported") ])
 
