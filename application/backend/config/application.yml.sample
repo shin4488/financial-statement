@@ -27,5 +27,9 @@ REDIS_PORT: "6379"
 # Sentryのエラー通知先DSN（未設定なら通知は無効化される）
 # SENTRY_DSN: ""
 
+# Chrome拡張の計測の中継（/analytics/extension）がGA4へ送るときの測定IDとAPI secret（未設定なら中継は503を返し、GA4へ送らない）
+# EXTENSION_GA_MEASUREMENT_ID: ""
+# EXTENSION_GA_API_SECRET: ""
+
 # 本番のみ: Railsのsecret_key_base（`bin/rails secret` で各自生成する）
 # SECRET_KEY_BASE: ""
