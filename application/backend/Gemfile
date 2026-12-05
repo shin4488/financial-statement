@@ -6,7 +6,7 @@ gem "rails", "~> 8.1.4"
 
 # rackはRailsの間接依存だが、未認証リクエストが必ず通る層のため
 # 既知脆弱性（パラメータ数/メモリ量無制限のDoS群）修正版を明示する
-gem "rack", "~> 2.2.25"
+gem "rack", "~> 2.2.26"
 
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
