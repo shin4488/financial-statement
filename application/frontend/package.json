@@ -40,7 +40,7 @@
     "browserslist": "^4.29.6",
     "browserslist-to-esbuild": "^2.1.1",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "^8.8.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.14.0",
     "jsdom": "^30.0.1",
