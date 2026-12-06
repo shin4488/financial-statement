@@ -1,5 +1,5 @@
-# Dependabot security updates（脆弱性を直す自動PR）を、エコシステムとディレクトリごとに1本のPRにまとめる設定。
-# version updates（定期的な版上げのPR）は使わないため、各エントリの open-pull-requests-limit: 0 で止めている（scheduleは必須の項目のため書いている）。
+# Dependabotのversion updates（定期的な版上げのPR）とsecurity updates（脆弱性を直す自動PR）を、エコシステムとディレクトリごとにまとめる設定。
+# version updatesは、minor・patchを1本のPRにまとめる（GitHub Actionsはmajorも含める）。それ以外のmajorは依存ごとのPRになる。
 # cooldownはversion updatesで公開から7日たっていない版を避ける設定で、security updatesには適用されない。
 # security updatesを使うかどうかは、リポジトリの設定で切り替える。
 version: 2
@@ -8,10 +8,13 @@ updates:
     directory: /application/backend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
     groups:
+      backend-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
       backend-security:
         applies-to: security-updates
         patterns: ["*"]
@@ -19,21 +22,30 @@ updates:
     directory: /application/frontend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
     groups:
+      frontend-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
       frontend-security:
         applies-to: security-updates
         patterns: ["*"]
+    ignore:
+      # 型定義は実行環境のNode.jsのmajorに合わせ、Node.jsを上げるときに一緒に上げる。
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
     groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
       actions-security:
         applies-to: security-updates
         patterns: ["*"]
