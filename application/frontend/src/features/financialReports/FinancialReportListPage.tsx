@@ -190,13 +190,16 @@ function FinancialReportList() {
         threshold={loadMoreThreshold}
         loader={<CircularProgress key="loader" sx={{ mb: '5px' }} />}
       >
-        <Grid container spacing={2} padding={1} ref={listRef}>
-          {reports.map((report) => (
-            <Grid item xs={12} md={6} lg={4} key={report.id}>
-              <ReportCard report={report} />
-            </Grid>
-          ))}
-        </Grid>
+        {/* 表示する結果がない間は、一覧の枠を置かない。枠の余白の分だけ、読み込み中・エラー・0件の表示が下がるため */}
+        {reports.length > 0 && (
+          <Grid container spacing={2} sx={{ padding: 1 }} ref={listRef}>
+            {reports.map((report) => (
+              <Grid size={{ xs: 12, md: 6, lg: 4 }} key={report.id}>
+                <ReportCard report={report} />
+              </Grid>
+            ))}
+          </Grid>
+        )}
       </InfiniteScroll>
       {/* reports.length === 0 の条件を付ける理由: fetchMore中（追加読込）は
           InfiniteScrollのloaderが表示されるため、全面スピナーは

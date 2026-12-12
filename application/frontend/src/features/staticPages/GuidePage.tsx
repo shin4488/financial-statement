@@ -55,9 +55,11 @@ function SampleChartCard({
     <Card variant="outlined" sx={{ my: 2 }}>
       <CardHeader
         title={title}
-        titleTypographyProps={{ variant: 'subtitle1' }}
         subheader="架空データの例。グラフに触れると金額を表示します。"
-        subheaderTypographyProps={{ variant: 'caption' }}
+        slotProps={{
+          title: { variant: 'subtitle1' },
+          subheader: { variant: 'caption' },
+        }}
       />
       <CardContent sx={{ textAlign: 'center' }}>{children}</CardContent>
     </Card>
@@ -106,10 +108,14 @@ function ProfitDescription({
 }) {
   return (
     <>
-      <Typography component="p" variant="inherit" fontWeight="bold">
+      <Typography component="p" variant="inherit" sx={{ fontWeight: 'bold' }}>
         {name}
       </Typography>
-      <Typography component="p" variant="inherit" color="text.secondary">
+      <Typography
+        component="p"
+        variant="inherit"
+        sx={{ color: 'text.secondary' }}
+      >
         {formula}
       </Typography>
     </>
@@ -154,8 +160,10 @@ function CashFlowPatternTable() {
                   {/* 矢印の配色は一覧画面の絞り込みメニューと同じ */}
                   <Box
                     component="span"
-                    color={arrow === '↓' ? 'negative.main' : 'positive.main'}
-                    fontWeight="bold"
+                    sx={{
+                      color: arrow === '↓' ? 'negative.main' : 'positive.main',
+                      fontWeight: 'bold',
+                    }}
                   >
                     {arrow}
                   </Box>
@@ -460,7 +468,13 @@ export default function GuidePage() {
         </SubSection>
       </Section>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 4 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+          mt: 4,
+        }}
+      >
         特定銘柄の売買を推奨するものではありません。出典・免責事項は
         <InternalLink to={siteRoutes.about}>このサイトについて</InternalLink>
         をご覧ください。

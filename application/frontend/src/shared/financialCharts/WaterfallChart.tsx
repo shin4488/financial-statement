@@ -259,18 +259,32 @@ export function WaterfallChart({
   );
 
   return (
-    <Stack width={width} height={height} m="auto">
+    <Stack
+      sx={{
+        width,
+        height,
+        m: 'auto',
+      }}
+    >
       <Typography
-        letterSpacing="inherit"
-        fontFamily="inherit"
         component="div"
-        fontSize={12}
-        lineHeight="20px"
-        textAlign="left"
+        sx={{
+          letterSpacing: 'inherit',
+          fontFamily: 'inherit',
+          fontSize: 12,
+          lineHeight: '20px',
+          textAlign: 'left',
+        }}
       >
         百万円
       </Typography>
-      <Box ref={chartElement} flex={1} minHeight={0}>
+      <Box
+        ref={chartElement}
+        sx={{
+          flex: 1,
+          minHeight: 0,
+        }}
+      >
         {/* 非表示のカルーセル項目は0×0になるため、実寸があるときだけ描画する */}
         {!deferred && chartSize.width > 0 && chartSize.height > 0 && (
           <BarChart

@@ -65,8 +65,8 @@ function MetricValue({
       <Typography
         aria-label={`${label}：${text}`}
         variant="caption"
-        color="text.secondary"
         sx={{
+          color: 'text.secondary',
           fontSize: 'clamp(11px, 3.3cqi, 13px)',
           letterSpacing: 0,
           pt: 0.5,
@@ -84,8 +84,8 @@ function MetricValue({
     <Stack spacing={0.5} sx={{ minWidth: 0 }} aria-label={`${label}：${value}`}>
       <Typography
         title={value}
-        color={highlight ? 'primary.main' : 'text.primary'}
         sx={{
+          color: highlight ? 'primary.main' : 'text.primary',
           fontSize: highlight
             ? `clamp(12px, ${5.6 * numberScale}cqi, ${28 * numberScale}px)`
             : `clamp(11px, ${4.9 * numberScale}cqi, ${25 * numberScale}px)`,
@@ -103,7 +103,7 @@ function MetricValue({
             component="span"
             tabIndex={0}
             variant="caption"
-            color="text.secondary"
+            sx={{ color: 'text.secondary' }}
           >
             企業公表値
           </Typography>
@@ -112,9 +112,12 @@ function MetricValue({
       {unit && (
         <Typography
           variant="caption"
-          color="text.secondary"
           title={`${multiple.format(metric.value)}${unit}`}
-          sx={{ fontSize: 'clamp(11px, 3cqi, 13px)', overflowWrap: 'anywhere' }}
+          sx={{
+            color: 'text.secondary',
+            fontSize: 'clamp(11px, 3cqi, 13px)',
+            overflowWrap: 'anywhere',
+          }}
         >
           {multiple.format(metric.value)}
           {unit}
@@ -128,8 +131,11 @@ function Operator({ children }: { children: React.ReactNode }) {
   return (
     <Typography
       aria-hidden="true"
-      color="text.secondary"
-      sx={{ fontSize: 16, pt: 0.5 }}
+      sx={{
+        color: 'text.secondary',
+        fontSize: 16,
+        pt: 0.5,
+      }}
     >
       {children}
     </Typography>
@@ -165,7 +171,7 @@ export function FinancialIndicators({
         {factors.map((factor, index) => (
           <React.Fragment key={factor.key}>
             {index > 0 && <Box />}
-            <Stack spacing={1} alignItems="center">
+            <Stack spacing={1} sx={{ alignItems: 'center' }}>
               <Chip
                 label={factor.category}
                 size="small"
@@ -184,8 +190,8 @@ export function FinancialIndicators({
                   <Typography
                     key={line}
                     variant="caption"
-                    color="text.secondary"
                     sx={{
+                      color: 'text.secondary',
                       fontSize: 'clamp(10px, 3.6cqi, 16px)',
                       fontWeight: 500,
                       lineHeight: 1.5,
@@ -241,7 +247,7 @@ export function FinancialIndicators({
               {key === 'roa' && factor.key === 'financialLeverage' ? (
                 <Typography
                   aria-label="財務レバレッジ：対象外"
-                  color="text.secondary"
+                  sx={{ color: 'text.secondary' }}
                 >
                   —
                 </Typography>

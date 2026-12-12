@@ -184,11 +184,13 @@ function PointTooltip({
   }
   return (
     <Box
-      bgcolor="#fff"
-      border="1px solid #ccc"
-      p="10px"
-      fontSize={14}
-      textAlign="left"
+      sx={{
+        bgcolor: '#fff',
+        border: '1px solid #ccc',
+        p: '10px',
+        fontSize: 14,
+        textAlign: 'left',
+      }}
     >
       <div>
         {point.fiscalYearStartDate} ～ {point.fiscalYearEndDate}
@@ -250,32 +252,44 @@ export function FreeCashFlowChart({
     <Box
       component="section"
       aria-label={`フリーキャッシュフローの過去5年の推移。${accessibleSummary}`}
-      height={400}
-      width="100%"
-      textAlign="left"
-      fontFamily="Roboto, Helvetica, Arial, sans-serif"
-      color="rgba(0, 0, 0, 0.87)"
+      sx={{
+        height: 400,
+        width: '100%',
+        textAlign: 'left',
+        fontFamily: 'Roboto, Helvetica, Arial, sans-serif',
+        color: 'rgba(0, 0, 0, 0.87)',
+      }}
     >
-      <Stack direction="row" alignItems="baseline" gap={1}>
+      <Stack
+        direction="row"
+        sx={{
+          alignItems: 'baseline',
+          gap: 1,
+        }}
+      >
         <Typography
-          letterSpacing="inherit"
-          fontFamily="inherit"
           component="h6"
-          fontSize={16}
-          fontWeight={400}
-          lineHeight={1.4}
-          color="#666"
+          sx={{
+            letterSpacing: 'inherit',
+            fontFamily: 'inherit',
+            fontSize: 16,
+            fontWeight: 400,
+            lineHeight: 1.4,
+            color: '#666',
+          }}
         >
           フリーCF（過去5年）
         </Typography>
         {trend.renderable && (
           <Typography
-            letterSpacing="inherit"
-            fontFamily="inherit"
             component="span"
-            fontSize={12}
-            lineHeight={1.66}
-            color="#666"
+            sx={{
+              letterSpacing: 'inherit',
+              fontFamily: 'inherit',
+              fontSize: 12,
+              lineHeight: 1.66,
+              color: '#666',
+            }}
           >
             百万円
           </Typography>
@@ -283,7 +297,13 @@ export function FreeCashFlowChart({
       </Stack>
       {trend.renderable ? (
         <>
-          <Box ref={chartElement} mt={1} height={CHART_HEIGHT}>
+          <Box
+            ref={chartElement}
+            sx={{
+              mt: 1,
+              height: CHART_HEIGHT,
+            }}
+          >
             {!deferred && chartWidth > 0 && (
               <BarChart
                 data={rows}
@@ -365,26 +385,36 @@ export function FreeCashFlowChart({
           </Box>
           {trend.note && (
             <Typography
-              letterSpacing="inherit"
-              fontFamily="inherit"
               component="div"
-              color="rgba(0, 0, 0, 0.6)"
-              fontSize={12}
-              lineHeight={1.2}
+              sx={{
+                letterSpacing: 'inherit',
+                fontFamily: 'inherit',
+                color: 'rgba(0, 0, 0, 0.6)',
+                fontSize: 12,
+                lineHeight: 1.2,
+              }}
             >
               {trend.note}
             </Typography>
           )}
         </>
       ) : (
-        <Stack height={335} alignItems="center" justifyContent="center">
+        <Stack
+          sx={{
+            height: 335,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <Typography
-            letterSpacing="inherit"
-            fontFamily="inherit"
             component="span"
-            color="rgba(0, 0, 0, 0.6)"
-            fontSize={16}
-            lineHeight={1.5}
+            sx={{
+              letterSpacing: 'inherit',
+              fontFamily: 'inherit',
+              color: 'rgba(0, 0, 0, 0.6)',
+              fontSize: 16,
+              lineHeight: 1.5,
+            }}
           >
             {trend.note ?? '過去5年のデータがありません'}
           </Typography>

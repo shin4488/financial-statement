@@ -126,7 +126,7 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
         <Toolbar sx={{ ml: -4 }} variant="dense">
           <Box sx={{ flexGrow: 1 }}>
             <Grid container>
-              <Grid item xs={3} sm={2}>
+              <Grid size={{ xs: 3, sm: 2 }}>
                 <FormControl>
                   <FormControlLabel
                     control={
@@ -152,7 +152,7 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={5} sm={2}>
+              <Grid size={{ xs: 5, sm: 2 }}>
                 <InputLabel id="cash-flow-type-label">
                   キャッシュフロー
                 </InputLabel>
@@ -165,8 +165,8 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                       'cash-flow-type-label cash-flow-type-select',
                   }}
                   MenuProps={{
-                    MenuListProps: {
-                      'aria-labelledby': 'cash-flow-type-label',
+                    slotProps: {
+                      list: { 'aria-labelledby': 'cash-flow-type-label' },
                     },
                   }}
                   variant="standard"
@@ -184,9 +184,10 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                         <Box
                           component="span"
                           key={index}
-                          color={
-                            arrow === '↓' ? 'negative.main' : 'positive.main'
-                          }
+                          sx={{
+                            color:
+                              arrow === '↓' ? 'negative.main' : 'positive.main',
+                          }}
                         >
                           {arrow}
                         </Box>
@@ -197,7 +198,7 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                 </Select>
               </Grid>
 
-              <Grid item xs={4} sm={8}>
+              <Grid size={{ xs: 4, sm: 8 }}>
                 <Autocomplete
                   options={[]}
                   freeSolo
@@ -209,10 +210,14 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                   onChange={(event, codes) => {
                     applyQuery(codes as string[], cashFlowType);
                   }}
-                  renderTags={(values: string[], props) =>
+                  renderValue={(values: string[], getItemProps) =>
                     values.map((value, index) => {
                       return (
-                        <Chip label={value} {...props({ index })} key={index} />
+                        <Chip
+                          label={value}
+                          {...getItemProps({ index })}
+                          key={index}
+                        />
                       );
                     })
                   }
@@ -222,16 +227,19 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
                       {...params}
                       variant="standard"
                       label="証券コードで検索（複数可）"
-                      InputProps={{
-                        ...params.InputProps,
-                        startAdornment: (
-                          <>
-                            <InputAdornment position="start">
-                              <SearchIcon />
-                            </InputAdornment>
-                            {params.InputProps.startAdornment}
-                          </>
-                        ),
+                      slotProps={{
+                        ...params.slotProps,
+                        input: {
+                          ...params.slotProps.input,
+                          startAdornment: (
+                            <>
+                              <InputAdornment position="start">
+                                <SearchIcon />
+                              </InputAdornment>
+                              {params.slotProps.input.startAdornment}
+                            </>
+                          ),
+                        },
                       }}
                     />
                   )}
@@ -240,7 +248,7 @@ export function ReportListLayout({ children }: { children: React.ReactNode }) {
             </Grid>
           </Box>
 
-          <Box display="flex">{infoTooltip}</Box>
+          <Box sx={{ display: 'flex' }}>{infoTooltip}</Box>
         </Toolbar>
       </AppBar>
 
