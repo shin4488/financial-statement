@@ -24,6 +24,16 @@ const theme = createTheme({
       contrastText: '#fff',
     },
   },
+  components: {
+    MuiSelect: {
+      styleOverrides: {
+        // フォーカスのある選択欄を、下線の色に加えて背景色でも示す
+        select: {
+          '&:focus': { backgroundColor: 'rgba(0, 0, 0, 0.05)' },
+        },
+      },
+    },
+  },
 });
 
 export default function App() {

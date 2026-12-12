@@ -16,7 +16,13 @@ export function ChartUnavailable({
   height?: string | number;
 }) {
   return (
-    <Box width={width} height={height} textAlign="left">
+    <Box
+      sx={{
+        width,
+        height,
+        textAlign: 'left',
+      }}
+    >
       {note ?? 'データがない、または表示対応していないデータです。'}
     </Box>
   );

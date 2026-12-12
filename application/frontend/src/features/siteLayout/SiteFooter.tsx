@@ -15,10 +15,10 @@ export function SiteFooter() {
   return (
     <Box
       component="footer"
-      position="fixed"
-      bgcolor="background.paper"
-      zIndex="10"
       sx={{
+        position: 'fixed',
+        bgcolor: 'background.paper',
+        zIndex: '10',
         opacity: 0.7,
         bottom: 0,
         display: 'flex',

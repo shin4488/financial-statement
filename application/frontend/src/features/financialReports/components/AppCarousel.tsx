@@ -232,7 +232,7 @@ export default function AppCarousel({
 
   return (
     <Box
-      position="relative"
+      sx={{ position: 'relative' }}
       // マウスを重ねたことは、タッチではない操作のポインタで判断する。タップの後にブラウザが出すマウスのイベントは除く
       onPointerEnter={(event) => {
         if (event.pointerType !== 'touch') {
@@ -274,9 +274,9 @@ export default function AppCarousel({
           touchStart.current = null;
           pause('touch', false);
         }}
-        // 横に並べたスライドは一番高いスライドの高さにそろい、切り替えでカードの高さが変わって下のカードが動くことがない
-        display="flex"
         sx={{
+          // 横に並べたスライドは一番高いスライドの高さにそろい、切り替えでカードの高さが変わって下のカードが動くことがない
+          display: 'flex',
           overflowX: 'auto',
           // 縦にはスクロールさせない。グラフに触れて出たツールチップがはみ出しても、縦の操作はページのスクロールになる
           overflowY: 'hidden',
@@ -290,10 +290,13 @@ export default function AppCarousel({
         {slides.map((slide, index) => (
           <Box
             key={index}
-            flex="0 0 100%"
-            minWidth={0}
-            // 勢いよくスワイプしても1枚ずつ進める
-            sx={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
+            sx={{
+              flex: '0 0 100%',
+              minWidth: 0,
+              scrollSnapAlign: 'start',
+              // 勢いよくスワイプしても1枚ずつ進める
+              scrollSnapStop: 'always',
+            }}
             // 中身の外の余白に移ったときは、このBox自身がイベントの対象になる
             onPointerOver={(event) => {
               if (event.pointerType !== 'touch') {
@@ -311,10 +314,12 @@ export default function AppCarousel({
         ))}
       </Box>
       <Box
-        height={navRowHeight}
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
+        sx={{
+          height: navRowHeight,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
       >
         {!deferred &&
           slides.map((_, index) => (
@@ -340,12 +345,12 @@ export default function AppCarousel({
         (['prev', 'next'] as const).map((direction) => (
           <Box
             key={direction}
-            position="absolute"
-            bottom={0}
-            height={navRowHeight}
-            zIndex={1}
-            {...(direction === 'next' ? { right: 0 } : { left: 0 })}
             sx={{
+              position: 'absolute',
+              bottom: 0,
+              height: navRowHeight,
+              zIndex: 1,
+              ...(direction === 'next' ? { right: 0 } : { left: 0 }),
               '&:hover button': {
                 backgroundColor: 'black',
                 filter: 'brightness(120%)',

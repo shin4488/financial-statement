@@ -134,7 +134,13 @@ export default function PrivacyPolicyPage() {
         </P>
       </Section>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 4 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+          mt: 4,
+        }}
+      >
         制定日: 2026年8月16日
       </Typography>
     </StaticPageLayout>

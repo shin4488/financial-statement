@@ -32,7 +32,7 @@ function ContactForm() {
         title="お問い合わせフォーム"
         sx={{ width: '100%', height: CONTACT_FORM_HEIGHT, border: 0 }}
       />
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         フォームが表示されない場合は
         <ExternalLink href={plainUrl}>こちら</ExternalLink>
         から開いてください。

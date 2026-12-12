@@ -85,7 +85,14 @@ export function StackedBarChart({
   const { rows, columns } = toStackRows(chart);
 
   return (
-    <Box ref={chartElement} width={width} height={height} m="auto">
+    <Box
+      ref={chartElement}
+      sx={{
+        width,
+        height,
+        m: 'auto',
+      }}
+    >
       {!deferred && chartSize.width > 0 && chartSize.height > 0 && (
         <BarChart
           data={rows}
@@ -133,16 +140,24 @@ export function StackedBarChart({
               // 見た目はrechartsの標準ツールチップに合わせる（白地・グレー枠・行間4px・系列色の文字）
               return (
                 <Box
-                  m={0}
-                  p="10px"
-                  bgcolor="#fff"
-                  border="1px solid #ccc"
-                  whiteSpace="nowrap"
+                  sx={{
+                    m: 0,
+                    p: '10px',
+                    bgcolor: '#fff',
+                    border: '1px solid #ccc',
+                    whiteSpace: 'nowrap',
+                  }}
                 >
                   {entries.map((entry) => {
                     const s: Segment = row.__segments[String(entry.dataKey)];
                     return (
-                      <Box key={s.key} color={entry.color} py="4px">
+                      <Box
+                        key={s.key}
+                        sx={{
+                          color: entry.color,
+                          py: '4px',
+                        }}
+                      >
                         {/* 表示はsignedAmount: 債務超過の純資産や損失は負で見せる */}
                         {`${s.tooltipLabel ?? s.label} : ${formatAmount(
                           s.signedAmount,

@@ -12,7 +12,7 @@
 
 Web フロントとブラウザ拡張（financial-statement-chrome-extension）で同一実装を使う想定のため:
 
-- UI の依存は、両リポジトリで既に使う `react`・`recharts`・`@mui/material` に限定する。MUI は Web 側の v5 と拡張側の v6 の両方で使える API を選び、両側で型・テスト・描画を確認する。`*.test.ts` はグローバルの `describe` / `it` / `expect` だけを使い、`jest.*` / `vi.*` などランナー固有の API は使わない（拡張機能へ同じテストをそのままコピーして動かすため）
+- UI の依存は、両リポジトリで既に使う `react`・`recharts`・`@mui/material` に限定する。MUI は Web 側の v9 と拡張側の v6 の両方で使える API を選び、両側で型・テスト・描画を確認する。`*.test.ts` はグローバルの `describe` / `it` / `expect` だけを使い、`jest.*` / `vi.*` などランナー固有の API は使わない（拡張機能へ同じテストをそのままコピーして動かすため）
 - アプリ固有のもの（GraphQL クライアント・codegen 生成型・ルーティング・状態管理・パスエイリアス `@/`）に依存しない。ディレクトリ内は相対 import のみ
 - 型は `types.ts` の構造的型で受ける。codegen 生成型はフィールド構造が一致するため変換なしでそのまま渡せる
 - レイアウトは MUI の `Box`・`Stack`・`Typography` を使い、コンポーネント内で完結させる。アプリ側の外部 CSS を要求しない。MUI の余白指定を基本とし、従来の寸法が必要な箇所は px 値を明示する
