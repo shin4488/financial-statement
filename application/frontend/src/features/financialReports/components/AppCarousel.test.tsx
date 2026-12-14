@@ -41,7 +41,7 @@ beforeEach(() => {
   HTMLElement.prototype.scrollTo = function (
     options?: ScrollToOptions | number,
   ) {
-    scrollTo(this, typeof options === 'object' ? options.left ?? 0 : 0);
+    scrollTo(this, typeof options === 'object' ? (options.left ?? 0) : 0);
   };
 });
 
