@@ -11,7 +11,7 @@ export function searchAnalytics(searchParams: URLSearchParams): ProductParams {
         ? 'combined'
         : 'stock'
       : filtered
-      ? 'cash_flow'
-      : 'browse',
+        ? 'cash_flow'
+        : 'browse',
   };
 }
