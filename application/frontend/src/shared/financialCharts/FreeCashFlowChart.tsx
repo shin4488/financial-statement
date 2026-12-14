@@ -374,8 +374,8 @@ export function FreeCashFlowChart({
                         point.amount == null
                           ? 'transparent'
                           : point.amount < 0
-                          ? colorByRole.cashDecrease
-                          : colorByRole.cashIncrease
+                            ? colorByRole.cashDecrease
+                            : colorByRole.cashIncrease
                       }
                     />
                   ))}
