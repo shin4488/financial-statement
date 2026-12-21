@@ -18,6 +18,10 @@ updates:
       backend-security:
         applies-to: security-updates
         patterns: ["*"]
+    ignore:
+      # Gemfileで除外している版。Dependabotは更新時にGemfileの除外条件を消すため、ここでも除外する。
+      - dependency-name: "pg"
+        versions: ["1.7.1"]
   - package-ecosystem: npm
     directory: /application/frontend
     schedule:
