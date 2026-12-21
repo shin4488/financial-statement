@@ -42,7 +42,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.15.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "prettier": "^3.10.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
